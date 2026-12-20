@@ -6,17 +6,24 @@ This document describes the public API as implemented in `src/`.
 
 ## Installation
 
-The package is not published to npm in this repository. Build it locally and import from the compiled output, or import the TypeScript sources during development.
+The package is public on GitHub and can be installed from another project with:
 
 ```bash
-npm install
-npm run build
+npm install github:niellevince/validatorjs-ts
 ```
+
+```json
+{
+  "dependencies": {
+    "validatorjs-ts": "github:niellevince/validatorjs-ts"
+  }
+}
+```
+
+`npm install` clones the repository and runs the `prepare` script, which compiles TypeScript into `dist/`. After that, import the package by name:
 
 ```ts
 import Validator from 'validatorjs-ts';
-// or, from source:
-import Validator from './src';
 ```
 
 Named exports are also available:
@@ -28,7 +35,7 @@ import {
   Messages,
   Lang,
   en,
-} from './src';
+} from 'validatorjs-ts';
 ```
 
 The default export is the `Validator` class.
@@ -36,7 +43,7 @@ The default export is the `Validator` class.
 ## Quick start
 
 ```ts
-import Validator from './src';
+import Validator from 'validatorjs-ts';
 
 const data = { name: 'John', email: 'johndoe@gmail.com', age: 28 };
 const rules = { name: 'required', email: 'required|email', age: 'min:18' };
@@ -500,4 +507,4 @@ npm run typecheck
 npm test
 ```
 
-`npm test` compiles the project with `tsc`, then runs `node --test` against `dist/tests/validator.test.js`.
+`npm install` runs `prepare`, which builds `dist/index.js` and `dist/index.d.ts`. `npm test` compiles the tests separately, then runs `node --test` against `dist-test/tests/validator.test.js`.

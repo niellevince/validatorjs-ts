@@ -17,10 +17,26 @@ Full API reference: [DOCUMENTATION.md](./DOCUMENTATION.md).
   - Uses the native `URL` parser for `url` validation to avoid ReDoS.
   - Adds `Validator.unregister(name)` for clean test isolation.
 
+## Install
+
+This package is public on GitHub. Add it to another project with:
+
+```bash
+npm install github:niellevince/validatorjs-ts
+```
+
+```json
+{
+  "dependencies": {
+    "validatorjs-ts": "github:niellevince/validatorjs-ts"
+  }
+}
+```
+
 ## Quick Start
 
 ```ts
-import Validator from './src';
+import Validator from 'validatorjs-ts';
 
 const data = { name: 'John', email: 'johndoe@gmail.com', age: 28 };
 const rules = { name: 'required', email: 'required|email', age: 'min:18' };
