@@ -1,0 +1,27 @@
+{
+  "name": "validatorjs-ts",
+  "version": "1.0.0",
+  "description": "A TypeScript recreation of mikeerickson/validatorjs — Laravel-inspired data validation for Node.js and the browser.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test dist/tests/validator.test.js"
+  },
+  "keywords": [
+    "validator",
+    "validation",
+    "validatorjs",
+    "laravel",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0"
+  }
+}
